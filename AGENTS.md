@@ -45,6 +45,7 @@ IoTLT などのライトニングトーク（LT）のスライドを、発表者
 | `scripts/lecture/build-variants.mjs` | 親 `deck.md` から版別デッキを生成する。既存版に差分があるときは手編集として保持し、明示的な `--force` のときだけ上書きする |
 | `logs/` | 修正の原因・対応・確認結果を日付付きで記録する |
 | `.agents/skills/lt-slides/SKILL.md` | Codex用のLT作成スキル。Claude Code用の `.claude/skills/lt-slides/SKILL.md` と同じ手順を保つ |
+| `.agents/skills/case-research-slides/SKILL.md` | 実在の取り組み事例を調査し、出典・写真をスライドに反映するCodexスキル。Claude Code用の `.claude/skills/case-research-slides/SKILL.md` と手順を揃える |
 | `.agents/skills/qr-code-generator/SKILL.md` | URLからPNG形式のQRコードを作るCodexスキル。Claude Code用の `.claude/skills/qr-code-generator/SKILL.md` と同じ手順を保つ |
 | `.claude/skills/annotate-screenshot/` | [protoout/teachers-agent-skills](https://github.com/protoout/teachers-agent-skills) から入れた、スクショへの注釈付けと Gyazo へのアップロード（`scripts/upload-gyazo.mjs`）。トークンは `.env` の `GYAZO_ACCESS_TOKEN` で、値は読まず表示もしない。アップロードは1枚ずつ発表者に確認してから行う。初回は `npm ci --prefix .claude/skills/annotate-screenshot` |
 | `.agents/skills/lt-slides/SKILL.md` | Codex用のLT作成スキル。Claude Code用の `.claude/skills/lt-slides/SKILL.md` と同じ手順を保つ |
@@ -59,6 +60,8 @@ IoTLT などのライトニングトーク（LT）のスライドを、発表者
 発表者とチャットで話しながら、次の手順で作ります。`inbox/` の素材はあってもなくても始められます。Claude Code の `/lt-slides` も同じ流れです。公開とコミットは頼まれるまでしません。
 
 **ブラウザーを使うとき：** Webページの閲覧やスライドのプレビュー確認には Codex 内蔵ブラウザーを使います。ホスト側の Chrome / Chrome Dev / Brave は使いません。PDF とサムネイルは Playwright が管理する Chromium で生成します。
+
+**Downloads は使わない：** `/Users/nobisuke/Downloads` はアクセス禁止です。ファイルの一覧・読み取り・書き込み・削除をせず、ブラウザーや他のツールのダウンロード先にも指定しません。Webページの画像が必要な場合は、Codex 内蔵ブラウザーの `pageAssets` でページ上に表示された素材を一時領域へ保存し、そこから作業フォルダへ移します。使える安全な取得方法がなければ、ユーザーに素材の提供を頼みます。
 
 1. **デッキを用意して取り込む。** 次のコマンドで `decks/<名前>/` を作ります。`inbox/` の画像は `images/` に、メモなどは `notes/` に入ります。あとから `inbox/` に足された分は、同じコマンドをもう一度実行すれば取り込めます。
 
