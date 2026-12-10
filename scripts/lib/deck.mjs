@@ -51,9 +51,10 @@ export function parseDeck(md) {
   return { meta, body: fm ? src.slice(fm[0].length) : src };
 }
 
-export function renderSlides(md, { title = '', assetPrefix = '../../design-system' } = {}) {
+export function renderSlides(md, { title = '', assetPrefix = '../../design-system', extraTheme } = {}) {
   const marp = new Marp({ html: true, math: false, emoji: { shortcode: false, unicode: false } });
   const [lt] = THEMES.map((t) => marp.themeSet.add(readFileSync(t, 'utf8')));
+  if (extraTheme) marp.themeSet.add(extraTheme);
   marp.themeSet.default = lt;
   const { html, css } = marp.render(md);
   const count = (html.match(/<svg\b[^>]*\bdata-marpit-svg/g) ?? []).length;
