@@ -207,6 +207,8 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 **もう、データは漏れる前提で考えましょう**
 
+<p class="t-note gl-note-alert" align="center">※紙での補完が安心とかそういうぬるい時代ではないです。</p>
+
 <!-- -->
 
 ---
@@ -336,8 +338,8 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ## 事例： 企業も、持つ情報を減らし始めている
 
 <div class="gl-cards gl-cards--2">
-<article class="gl-source"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
-<article class="gl-source"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
+<article class="gl-source"><img class="gl-source__screenshot gl-source__logo-on-dark" src="images/cards/yudetaro-official-logo.png" alt="ゆで太郎の公式ロゴ"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
+<article class="gl-source"><img class="gl-source__screenshot" src="images/cards/yakiniku-king-official-logo.svg" alt="焼肉きんぐの公式ロゴ"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
 </div>
 <p class="gl-foot t-body">守るだけでなく、そもそも集めない選択。</p>
 <small class="t-note">参考: <a href="https://morasaretter.suke.dev/articles/2026-11-companies-holding-less-data/">漏らされったー / 2026年11月9日</a></small>
@@ -410,14 +412,16 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ## 保存する情報と期間を決めておく
 
-- そもそも保存しない
-- 病院の例：1年以上利用がなければ削除
+- そもそも集めても、保存しない
+- 期限を決めて消す
+    - 病院の例：1年以上利用がなければ削除
 - 便利だから、で残し続けない
-
+    - 使う側は少し面倒だけど選ばせたら良い（オプトイン）
 
 ![保存期限を決めて不要な情報を整理するイラスト](images/data-retention-period-illustration.webp)
 
 <!-- -->
+
 ---
 <!-- _class: current-topic -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
@@ -440,8 +444,6 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 <!-- _class: current-topic roomy-title -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
-
-
 
 ## 蛇足: 本人確認の情報は、伝え方も考えたい
 

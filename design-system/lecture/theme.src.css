@@ -94,6 +94,7 @@ section.era-slide.recap strong{color:var(--ink)}
 .t-note{font-size:18px;line-height:1.5;font-weight:400}
 .t-prompt{font-family:var(--font-mono);font-size:22px;line-height:1.6;font-weight:400}
 .gl-muted{color:var(--ink-muted)}
+.gl-note-alert{color:var(--alert)}
 .gl-foot{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-3);text-align:center;margin:0}
 section.source-cards.current-topic .gl-foot{bottom:var(--space-4)}
 /* era-map */
@@ -114,6 +115,7 @@ section.era-map{padding:0}
 .gl-source p{margin:0}
 .gl-source small{color:var(--ink-muted);margin-top:auto}
 .gl-source__screenshot{display:block;width:100%;height:220px;object-fit:contain;object-position:center;border:1px solid var(--rule);background:var(--surface-panel)}
+.gl-source__logo-on-dark{background:var(--tag-bg)}
 /* tool-gallery */
 .gl-tool{text-align:center;display:flex;flex-direction:column;gap:var(--space-1);margin-top:var(--space-3)}
 .gl-tool p{margin:0;color:var(--ink-muted)}

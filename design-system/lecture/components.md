@@ -57,6 +57,7 @@
 
 - 見出しは30pxで、主文より小さくしつつ、ラベルのように細く小さく見えないサイズにします。
 - 太字は主文の核心だけに使います。
+- 短い注意書きを赤で添える場合は `<p class="t-note gl-note-alert">※注意書き</p>` を使います。
 - 箇条書きで複数の主張を並べるときは、リスト全体をスライド中央に置き、各項目の文字は左揃えにします。
 - 2回目以降の再掲には `stage` を `_class` に足します。
 - 図や画像を足しません。
@@ -161,6 +162,7 @@ QRコードを読み取ってほしい場面で使います。QRコードを中�
 - 元ページの見た目が理解を助ける場合は、Codexの組み込みブラウザーでページを撮影してカードの先頭に添えます。スクリーンショットは `images/cards/` に保存し、媒体名・日付・リンクをカードに残します。
 - 画像を使う場合の形: `<article class="gl-source"><img class="gl-source__screenshot" src="images/cards/source-page.png" alt="出典ページの見出しと要点"><strong class="t-body">要点</strong><p class="t-sub">自分の言葉での要約。</p><small class="t-note"><a href="https://example.com">媒体名 / 日付</a></small></article>`
 - スクリーンショットを取得できない場合は、代替画像を作らずテキストカードを使います。
+- 公式の白抜きロゴを明るいテーマのカードで使う場合は、画像に `gl-source__screenshot gl-source__logo-on-dark` を指定します。ロゴと発表内容の出典は画像の説明とカードのリンクで区別します。
 
 ## `link-cards`
 
