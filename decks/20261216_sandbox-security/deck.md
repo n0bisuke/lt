@@ -527,8 +527,36 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
+<!-- _class: current-topic roomy-title -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
+
+## ...的な話を経営者が判断できるか? が重要。
+
+- ソフトウェアのバージョン
+=> なぜ最新化してないのか理由説明できますか? 出来ないなら無条件で最新化するくらいが良いです。（少し前の話題だとChromeのインシデントとか危険）
+
+- IPAが明記してる”中小企業の情報セキュリティ対策ガイドライン』の**原則1**”
+=> **「情報セキュリティ対策は経営者のリーダーシップで進める」**
+
+https://www.ipa.go.jp/security/guide/sme/ug65p90000019cbk-att/sme_guideline_v4.0.pdf#page=18
+
+<!-- -->
+
+---
+<!-- _class: current-topic roomy-title stage -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
+
+## 経営者が自ら触ってないのにセキュリティ管理とか厳しいです
+
+- 現場の人が、安心して作って試せる場をつくろう。
+=> **経営者がまず自分で試し**、現場も安心して試せる場をつくりましょう。
+
+<!-- -->
+
+---
 <!-- _class: current-topic roomy-title ai-section -->
 <!-- _footer: 4. 生成AIを使うとき、どの情報をどこまでつなぐか -->
+
 
 ## 生成AIの話題にも触れてみよう
 
@@ -604,23 +632,6 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
     
 <!-- -->
 
-
----
-<!-- _class: media-split current-topic -->
-<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
-
-## 作ったものと、設計の工夫を発信しよう
-
-- 何を作り、何を試して設計したか
-  - 集めない情報を決める
-  - 必要な期限が来たら消す
-  - データや権限を分ける
-- 工夫も含めて発表しましょう
-
-![登壇して作ったものと設計の工夫を発信するイラスト](images/share-design-illustration.webp)
-
-<!-- -->
-
 ---
 
 <!-- _class: media-split current-topic -->
@@ -639,6 +650,40 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
+
+<!-- _class: media-split current-topic panel -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
+
+## 番宣: 作って学ぶ場をトライアルで
+
+- Difyというツールを使ってQA Botを実際に作ってみる
+- 社内で使えるものを持ち帰れる
+- 情報アップデート激しいのでコミュニティ的に情報共有の場にも
+
+![Difyでつくる社内問い合わせAI 全2回トライアルのチラシ](images/dify-trial-workshop-flyer.png)
+
+<!-- -->
+
+---
+<!-- _class: media-split current-topic -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
+
+## 重要: 作ったものと、設計の工夫を発信しよう
+
+- 何を作り、何を試して設計したか
+  - 集めない情報を決める
+  - 必要な期限が来たら消す
+  - データや権限を分ける
+- 工夫も含めて発表しましょう
+
+![登壇して作ったものと設計の工夫を発信するイラスト](images/share-design-illustration.webp)
+
+<!-- -->
+
+
+---
+
+
 
 <!-- _class: key-message current-topic accent -->
 <!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
@@ -671,7 +716,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
   - 自分で作って公開して学んで行こう
 
 ---
-<!-- _class: source-cards current-topic -->
+<!-- _class: source-cards current-topic panel -->
 <!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## 番宣: もいせん・プロトアウトに来ましょう
@@ -699,7 +744,10 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <div class="gl-promo-contact">
 <p class="t-body">フォロー・感想はこちら</p>
 <p class="gl-promo-x"><strong class="t-sub">Xでフォロー</strong><a class="t-body" href="https://x.com/n0bisuke">@n0bisuke</a></p>
-<figure class="gl-promo-survey"><img src="images/final-survey-qr.webp" alt="アンケートフォームを開くQRコード"><figcaption>感想・ご質問はこちら</figcaption></figure>
+
+アンケートお願いします！
+https://forms.gle/FrVCuc7XjXRC4vQq9
+感想・ご質問はこちら</figcaption></figure>
 </div>
 </div>
 
