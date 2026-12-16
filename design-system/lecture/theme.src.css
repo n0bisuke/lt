@@ -19,6 +19,8 @@ section.current-topic>:is(h1,h2){top:64px}
 section.current-topic.roomy-title{padding-top:calc(120px + var(--space-2))}
 section.current-topic.roomy-title>:is(h1,h2){top:calc(var(--space-8) + var(--space-2))}
 section.panel{background:var(--surface-panel)}
+section.accent{background:var(--surface-accent)}
+section.accent.current-topic footer{background:var(--surface)}
 section.ai-section{background:var(--note-fill)}
 /* 部品を指定しないスライドと補足、目次は、見出しの下で本文を縦の中央に置く（#13） */
 section:not([class]),section.panel,section.agenda{display:flex;flex-direction:column;justify-content:center}

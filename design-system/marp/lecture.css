@@ -2,8 +2,8 @@
 /* 生成ファイル。design-system/lecture の tokens.json か theme.src.css を直して node scripts/build-tokens.mjs を実行する。 */
 @font-face{font-family:"Noto Sans JP";src:url("../../design-system/lecture/fonts/NotoSansJP.ttf") format("truetype");font-weight:100 900}
 @font-face{font-family:"Noto Sans Mono";src:url("../../design-system/lecture/fonts/NotoSansMono.ttf") format("truetype");font-weight:100 900}
-section{--surface:#ffffff;--surface-panel:#e0f0f8;--ink:#000000;--ink-muted:#595959;--ink-dim:#808080;--rule:#d8d8d8;--human:#5389a3;--human-ink:#2f6d88;--human-tint:#eef8fb;--ai:#562656;--ai-tint:#f7eef7;--alert:#c02c40;--zone:#fca8ac;--note-fill:#fcf4d4;--tag-bg:#000000;--on-tag:#ffffff;--data-blue:#3870e0;--data-green:#3c7c40;--bar-fill:#989898;--bar-track:#e0e0e0;--hero-scrim:rgba(0,0,0,0.55);--on-image:#ffffff;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-6:48px;--space-8:64px;--strip-width:192px;--radius-0:0;--radius-sm:8px;--radius-zone:28px;--stroke-box:3px;--font-sans:"Noto Sans JP", "Hiragino Sans", sans-serif;--font-mono:"Noto Sans Mono", "Noto Sans JP", monospace;}
-section.stage{--surface:#0b0b0b;--surface-panel:#14262f;--ink:#f8f8f8;--ink-muted:#b8b8b8;--ink-dim:#8a8a8a;--rule:#3a3a3a;--human:#7cc4e0;--human-ink:#9ad4ec;--human-tint:#12272f;--ai:#d9a6d9;--ai-tint:#2a152a;--alert:#ff8a96;--zone:#5a2227;--note-fill:#3a3418;--tag-bg:#f8f8f8;--on-tag:#000000;--data-blue:#7aa5f5;--data-green:#7fc585;--bar-fill:#6a6a6a;--bar-track:#2a2a2a;--hero-scrim:rgba(0,0,0,0.55);--on-image:#ffffff;}
+section{--surface:#ffffff;--surface-panel:#e0f0f8;--surface-accent:#fde8ec;--ink:#000000;--ink-muted:#595959;--ink-dim:#808080;--rule:#d8d8d8;--human:#5389a3;--human-ink:#2f6d88;--human-tint:#eef8fb;--ai:#562656;--ai-tint:#f7eef7;--alert:#c02c40;--zone:#fca8ac;--note-fill:#fcf4d4;--tag-bg:#000000;--on-tag:#ffffff;--data-blue:#3870e0;--data-green:#3c7c40;--bar-fill:#989898;--bar-track:#e0e0e0;--hero-scrim:rgba(0,0,0,0.55);--on-image:#ffffff;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-6:48px;--space-8:64px;--strip-width:192px;--radius-0:0;--radius-sm:8px;--radius-zone:28px;--stroke-box:3px;--font-sans:"Noto Sans JP", "Hiragino Sans", sans-serif;--font-mono:"Noto Sans Mono", "Noto Sans JP", monospace;}
+section.stage{--surface:#0b0b0b;--surface-panel:#14262f;--surface-accent:#3a1a22;--ink:#f8f8f8;--ink-muted:#b8b8b8;--ink-dim:#8a8a8a;--rule:#3a3a3a;--human:#7cc4e0;--human-ink:#9ad4ec;--human-tint:#12272f;--ai:#d9a6d9;--ai-tint:#2a152a;--alert:#ff8a96;--zone:#5a2227;--note-fill:#3a3418;--tag-bg:#f8f8f8;--on-tag:#000000;--data-blue:#7aa5f5;--data-green:#7fc585;--bar-fill:#6a6a6a;--bar-track:#2a2a2a;--hero-scrim:rgba(0,0,0,0.55);--on-image:#ffffff;}
 /* 部品の定義。色と寸法は tokens.json から生成される変数だけを使う。 */
 section{position:relative;width:1280px;height:720px;box-sizing:border-box;overflow:hidden;padding:120px var(--space-8) var(--space-8);background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:28px;line-height:1.7;font-weight:400;word-break:normal}
 section *{box-sizing:border-box}
@@ -25,6 +25,8 @@ section.current-topic>:is(h1,h2){top:64px}
 section.current-topic.roomy-title{padding-top:calc(120px + var(--space-2))}
 section.current-topic.roomy-title>:is(h1,h2){top:calc(var(--space-8) + var(--space-2))}
 section.panel{background:var(--surface-panel)}
+section.accent{background:var(--surface-accent)}
+section.accent.current-topic footer{background:var(--surface)}
 section.ai-section{background:var(--note-fill)}
 /* 部品を指定しないスライドと補足、目次は、見出しの下で本文を縦の中央に置く（#13） */
 section:not([class]),section.panel,section.agenda{display:flex;flex-direction:column;justify-content:center}

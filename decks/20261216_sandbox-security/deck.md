@@ -55,7 +55,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 <!-- _class: media-split current-topic -->
 
-## 福井商工会議所さんととも、現場から作る場を作っています
+## 福井商工会議所さんとも、現場から作る場を作っています
 
 - 2024年11月〜2025年1月、全5回の生成AIワークショップ
 - 参加者が自分たちの業務課題をもとに試作
@@ -71,7 +71,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: media-split current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ## エンジニアじゃなくても、AIでアプリを作れる時代です
 
@@ -95,7 +95,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: source-cards current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ## 現場の困りごとから作っている例
 
@@ -110,7 +110,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 
 <!-- _class: link-cards current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ## サイバー攻撃や情報漏えいが続き、世の中も敏感に
 
@@ -126,7 +126,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ## 作る人へのヤジも、情報漏えいへの不安もある
 
 <!-- _class: text-image current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ![Xで寄せられた懸念（投稿者情報はモザイク）](images/x-replies-mosaicked.webp)
 
@@ -138,7 +138,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ## 背景を知らないまま、ヤジが飛んでくることも
 
 <!-- _class: text-image current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ![投稿者情報をモザイクしたXの返信](images/x-heckle-mosaicked.webp)
 
@@ -150,7 +150,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ## とはいえ実はしっかり意識していればOKなケースは多い
 
 <!-- _class: text-image current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 <p><img src="images/x-clinic-context.webp" alt="院内システム停止を受けて作った経緯を説明する投稿" height="440"></p>
 
@@ -160,8 +160,8 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 
-<!-- _class: key-message current-topic -->
-<!-- _footer: 1. 医療者が作れる時代と、現場で起きたこと -->
+<!-- _class: key-message current-topic accent -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ## 今日のメッセージ
 
@@ -173,7 +173,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: qr-prompt current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
 
 ## 脱線: まずは意識アンケート
 
@@ -201,7 +201,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: key-message current-topic stage -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し -->
 
 ## 前提
 
@@ -214,7 +214,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: current-topic roomy-title -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し -->
 
 ## 作る人を中心に、3つの立場で考える
 
@@ -227,7 +227,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 ## 使う側: 必要以上に情報を渡さない
 
@@ -243,7 +243,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: diagram current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 
 
@@ -253,7 +253,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: diagram current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 
 
@@ -263,7 +263,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: source-cards current-topic panel -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 ## 補足: エイリアスメールサービス
 
@@ -277,7 +277,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: key-message current-topic stage -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し -->
 
 ## ちなみに...
 
@@ -291,7 +291,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: media-split current-topic panel -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 ## 補足: 本名も電話番号もエイリアスで
 
@@ -305,7 +305,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ---
 
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 使う側編 -->
 
 ## 情報、もう一度聞かれていませんか？
 
@@ -318,7 +318,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ![病院の問診フォーム（施設名は画像内に表示なし）](images/hospital-form-required-fields.webp)
 
@@ -333,7 +333,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: source-cards current-topic panel -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 事例： 企業も、持つ情報を減らし始めている
 
@@ -348,7 +348,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## フォームは、必要な項目だけにする
 
@@ -364,7 +364,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 画面に出す名前は、本名である必要がある？
 
@@ -375,11 +375,11 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 認証に必要な情報も、減らせるか考える
 
@@ -397,7 +397,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: panel current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 選択肢としてパスキーを覚えておこう
 
@@ -408,7 +408,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 保存する情報と期間を決めておく
 
@@ -424,12 +424,12 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 
 
 <!-- _class: media-split current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## データベースと閲覧権限を分ける
 
@@ -443,7 +443,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
+<!-- _footer: 2. 使う人・作る人ができる、渡す・集める・残す情報の見直し > 作る側編 -->
 
 ## 蛇足: 本人確認の情報は、伝え方も考えたい
 
@@ -455,7 +455,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
-<!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
+<!-- _footer: 3. 管理する人・経営者が整える、安全に試せる場 > 管理者編 -->
 
 
 <!-- _class: source-cards current-topic stage -->
@@ -471,7 +471,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
+<!-- _footer: 3. 管理する人・経営者が整える、安全に試せる場 > 管理者編 -->
 
 ## 情報もサービスも日々、変わっていく
 
@@ -486,7 +486,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title -->
-<!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
+<!-- _footer: 3. 管理する人・経営者が整える、安全に試せる場 > 管理者編 -->
 
 
 ## 管理する人は、安全に試せる場を作る
@@ -499,7 +499,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
+<!-- _footer: 3. 管理する人・経営者が整える、安全に試せる場 > 管理者編 -->
 
 ## 安全に試す経験が、情報を扱う力を育てる
 
@@ -514,7 +514,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title -->
-<!-- _footer: 4. 作って試し、設計の工夫を発信する -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## 公開する前提で、置く情報を選ぶ
 
@@ -528,7 +528,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title ai-section -->
-<!-- _footer:  -->
+<!-- _footer: 4. 生成AIを使うとき、どの情報をどこまでつなぐか -->
 
 ## 生成AIの話題にも触れてみよう
 
@@ -553,7 +553,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title ai-section -->
-<!-- _footer:  -->
+<!-- _footer: 4. 生成AIを使うとき、どの情報をどこまでつなぐか -->
 
 ## OpenClawやMuse
 
@@ -568,18 +568,21 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title ai-section -->
-<!-- _footer:  -->
+<!-- _footer: 4. 生成AIを使うとき、どの情報をどこまでつなぐか -->
 
-## 各社の規約
+## 各社の規約と利用
 
-- API経由のデータは学習に使わない、としているサービスもある
-- 個人利用では、学習への利用をオプトアウトできるか確認
-- プランは意識する（ChatGPTならBusinessなのかPlusなのか）
+- 個人 or 法人は分けて考えよう
+    - 個人利用では、学習への利用をオプトアウトできるか確認
+    - モノによってはAPI経由のデータは学習に使わない等も
+    - プランは意識する（ChatGPTならBuz or Plus）
 - 学習への利用と、履歴やログの保存は別々に確認
 - どこの会社に信頼を置くか
-    - 情報は渡しすぎない。会社でGoogle Workspaceを使うと決めてるなら、まずその環境のGeminiでできるか考える
+    - 情報は渡しすぎない。でも渡してるなら一緒
+    - 会社でGoogle Workspaceを使うと決めてるなら、まずその環境のGeminiは使っているか？
 
-いま使っているAIを一つ選んで、自分のプランで<b>「学習に使われるか」「何が残るか」「どこまで情報を渡しているか」</b>を各自で調べてみましょう。規約や設定は割と変わります。
+=> 「学習に使われるか」「何が残るか」「どこまで情報を渡しているか」</b>を各自で調る。
+=> 規約や設定は割と変わるので定期的な調査は必須
 
 <small class="t-note">参考：<a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">OpenAIのデータ利用方針</a> ／ <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI APIのデータ保存</a> ／ <a href="https://support.google.com/drive/answer/14615114?hl=en-UK">Geminiのデータ保護</a></small>
 
@@ -588,19 +591,23 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: current-topic roomy-title ai-section -->
-<!-- _footer:  -->
+<!-- _footer: 4. 生成AIを使うとき、どの情報をどこまでつなぐか -->
 
-## 情報の保存先と規約をみよう考えよう
+## 無料で試せるので使おう
 
-- 生成AI学習されて怖い？
-- 生成AIなんでも入れちゃう？
+- 個人だとMuseが最近オススメ
+    - 業務とは切り離して利用
+    - 生成AI学習されて怖い？よりです。 
 
+- 個人でも渡さない情報などを意識
+    - muse決済、メアド、アカウント分けなど勉強になる
+    
 <!-- -->
 
 
 ---
 <!-- _class: media-split current-topic -->
-<!-- _footer: 4. 作って試し、設計の工夫を発信する -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## 作ったものと、設計の工夫を発信しよう
 
@@ -616,8 +623,40 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 
+<!-- _class: media-split current-topic -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
+
+## 生成AIも、公開前提で作ると勉強になる
+
+- 誰が（どんな権限の人）がアクセスするのか
+- プロンプトインジェクションの対策は出来ているか
+    - （意訳: 生成AIを騙す攻撃方法）
+- 保存先や中の仕組みの解像度
+    - 「生成AIって200色あんねん。。。」
+
+![登壇して作ったものと設計の工夫を発信するイラスト](images/share-design-illustration.webp)
+
+<!-- -->
+
+---
+
+<!-- _class: key-message current-topic accent -->
+<!-- _footer: 1. 現場で作れる時代に、情報漏えいをどう考えるか -->
+
+## 今日のメッセージ（再掲）
+
+- セキュリティを意識して、もっと作って試そう。
+- 作ったものと、**設計の工夫を発信しよう。**
+- 経営者も、 **まず自分で試そう**。現場が試せる場をつくろう。
+
+<!-- -->
+
+
+
+---
+
 <!-- _class: summary current-topic -->
-<!-- _footer: 4. 作って試し、設計の工夫を発信する -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## まとめ
 
@@ -629,10 +668,11 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 - 各種意識
   - 作る側・使う側・管理者側、それぞれ考えましょう
 - 教育大事
-  - 自分で作って公開して学んで行こう => もいせんへ
+  - 自分で作って公開して学んで行こう
+
 ---
 <!-- _class: source-cards current-topic -->
-<!-- _footer: 4. 作って試し、設計の工夫を発信する -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## 番宣: もいせん・プロトアウトに来ましょう
 
@@ -646,7 +686,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 <!-- _class: closing-promo current-topic -->
-<!-- _footer: 4. 作って試し、設計の工夫を発信する -->
+<!-- _footer: 5. 作って試し、設計の工夫を共有して学び続ける -->
 
 ## ご清聴、ありがとうございました
 

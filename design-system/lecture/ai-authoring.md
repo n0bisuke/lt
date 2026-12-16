@@ -18,7 +18,7 @@
 | 講演の表紙 | `title-slide` |
 | 発表者の紹介 | `speaker-profile` |
 | 所属の紹介、告知 | `brand` |
-| 講演の主張 | `key-message`（再掲は `key-message stage`） |
+| 講演の主張 | `key-message`（再掲は `key-message stage`、ピンクで強調するときは `key-message accent`） |
 | 最後に要点を整理 | `summary` |
 | 今どこを話しているか | `agenda`（一覧は `agenda overview`） |
 | 章の始まり | `hero` |
