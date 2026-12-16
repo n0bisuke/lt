@@ -11,6 +11,8 @@ Use this workflow when a deck needs a documented real-world example, especially 
 
 - Start with the named organization’s own reports, event pages, case studies, and press releases. Use other participants’ or reputable news sources to corroborate roles, dates, and outcomes.
 - Verify the relationship being described. Distinguish organizer, co-host, partner, instructor, sponsor, and venue; do not infer one from another.
+- Check what the slide is trying to establish. For an ongoing collaboration, verify the earliest documented activity and later work together, in addition to the dates of any individual event.
+- If asked for candidates first, give the options and sources in chat and wait for the selection before editing.
 - Keep dates, quantities, tool names, and reported outcomes tied to a source. Separate what the source says from the speaker’s interpretation.
 - Choose one case that advances the talk’s argument. Avoid turning the opening into an exhaustive project history.
 - Keep clickable source links and compact attribution on the slide. Put useful context and caveats in speaker notes.
@@ -19,7 +21,7 @@ Use this workflow when a deck needs a documented real-world example, especially 
 
 - Prefer a real image published with the selected case by one of its organizations. Confirm visually that it depicts the cited event, product, or result.
 - In the Codex in-app browser, use the page’s `pageAssets` capability to inventory and bundle an image already observed on the source page. Copy the returned temporary asset into `decks/<deck>/images/` and give it a descriptive filename.
-- Do not use browser download controls or save to the host Downloads folder. Do not fetch an asset by navigating directly to a guessed media URL.
+- Do not access the host Downloads folder or use browser download controls. If permission to acquire an image is declined, use a text card with a source link. Do not retry the same acquisition through another route. Do not fetch an asset by navigating directly to a guessed media URL.
 - If only a low-resolution thumbnail is available, assess whether it remains legible at slide size. Use a source-page card or a text citation if it does not.
 - Do not crop, alter, or generate a substitute for someone else’s photo. Credit the named photographer when available; otherwise credit the organization and source page, and note that public reuse rights or photographer credit need confirmation before publishing.
 - Avoid images that expose private information or identify attendees unnecessarily. A public event photo may still require review before being republished in a deck.

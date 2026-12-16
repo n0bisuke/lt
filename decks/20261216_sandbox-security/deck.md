@@ -33,7 +33,9 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 - プロトタイピングスクール「プロトアウトスタジオ」
 - デジタルハリウッド大学大学院 非常勤講師
 - IoTLT 主催
-- ソフトウェアエンジニア出身
+- **色んな現場の人に「自分で作りましょうー！」という立場**
+    - ソフトウェアエンジニア出身
+- ※最近は福井に年1くらいで行けてます
 
 <!-- -->
 
@@ -165,6 +167,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 - セキュリティを意識して、もっと作って試そう。
 - 作ったものと、**設計の工夫を発信しよう。**
+- 経営者も、 **まず自分で試そう**。現場が試せる場をつくろう。
 
 <!-- -->
 
@@ -188,11 +191,11 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ## 今日の流れ
 
-1. 医療者でも作れる時代、漏洩問題
-2. 使う人・作る人ができる情報の扱い
-3. 管理する人が整える、安全に試せる場
-4. 作って試し、設計の工夫を発信する
-5. 結局、教育説
+1. 現場で作れる時代に、情報漏えいをどう考えるか
+2. 使う人・作る人ができる、渡す・集める・残す情報の見直し
+3. 管理する人・経営者が整える、安全に試せる場
+4. 生成AIを使うとき、どの情報をどこまでつなぐか
+5. 作って試し、設計の工夫を共有して学び続ける
 
 <!-- -->
 
@@ -208,10 +211,8 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 
 ---
 
-<!-- _class: current-topic -->
+<!-- _class: current-topic roomy-title -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
-
-
 
 ## 作る人を中心に、3つの立場で考える
 
@@ -219,10 +220,9 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 - 作る人 => 集める情報と保存先を考える
 - 管理する人 => 安全に試せる場を作る
 
-<!-- -->
+<!-- 作ってない人をおいていくわけではないけど作る人や作っていきたい人向けがメイン立場上-->
 
 ---
-
 
 <!-- _class: media-split current-topic -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
@@ -274,6 +274,19 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
+<!-- _class: key-message current-topic stage -->
+<!-- _footer: 2. 使う人・作る人ができる情報の扱い -->
+
+## ちなみに...
+
+**業務用メールと個人利用メールをごっちゃにしてる人は論外です。今すぐ分けましょう。**
+
+<p class="t-note">※業務用メールの復旧用などで個人メールはあり？</p>
+
+<!-- -->
+
+
+---
 
 <!-- _class: media-split current-topic panel -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 使う側編 -->
@@ -316,9 +329,20 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 - そもそも、もらわなくていい情報はないか
 
 
+---
+<!-- _class: source-cards current-topic panel -->
+<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
 
+## 事例： 企業も、持つ情報を減らし始めている
 
+<div class="gl-cards gl-cards--2">
+<article class="gl-source"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
+<article class="gl-source"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
+</div>
+<p class="gl-foot t-body">守るだけでなく、そもそも集めない選択。</p>
+<small class="t-note">参考: <a href="https://morasaretter.suke.dev/articles/2026-11-companies-holding-less-data/">漏らされったー / 2026年11月9日</a></small>
 
+<!-- -->
 
 ---
 <!-- _class: media-split current-topic -->
@@ -337,32 +361,14 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
-<!-- _class: current-topic -->
+<!-- _class: current-topic roomy-title -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
-
-
 
 ## 画面に出す名前は、本名である必要がある？
 
-- 表示名と本人確認の情報を分ける
-  - 例: シフト管理：表示名「のびすけ」でも識別できる？
-- 患者さんの識別とは混同しない
-
-<!-- -->
-
----
-<!-- _class: source-cards current-topic -->
-<!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
-
-## 事例： 企業も、持つ情報を減らし始めている
-
-<div class="gl-cards gl-cards--2">
-<article class="gl-source"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
-<article class="gl-source"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
-</div>
-<p class="gl-foot t-body">守るだけでなく、そもそも集めない選択。</p>
-<small class="t-note">参考: <a href="https://morasaretter.suke.dev/articles/2026-11-companies-holding-less-data/">漏らされったー / 2026年11月9日</a></small>
-
+- 表示する名前と、本人を確認するための情報を分ける
+  - 例：社内のシフト表は「のびすけ」で、誰のシフトか分かる？
+- 勤怠・給与の記録は、社員番号などで本人とひも付ける
 <!-- -->
 
 ---
@@ -432,7 +438,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
-<!-- _class: current-topic -->
+<!-- _class: current-topic roomy-title -->
 <!-- _footer: 2. 使う人・作る人ができる情報の扱い > 作る側編 -->
 
 
@@ -479,7 +485,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
-<!-- _class: current-topic -->
+<!-- _class: current-topic roomy-title -->
 <!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
 
 
@@ -507,7 +513,7 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- -->
 
 ---
-<!-- _class: current-topic -->
+<!-- _class: current-topic roomy-title -->
 <!-- _footer: 4. 作って試し、設計の工夫を発信する -->
 
 
