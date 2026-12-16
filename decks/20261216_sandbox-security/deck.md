@@ -338,8 +338,8 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 ## 事例： 企業も、持つ情報を減らし始めている
 
 <div class="gl-cards gl-cards--2">
-<article class="gl-source"><img class="gl-source__screenshot gl-source__logo-on-dark" src="images/cards/yudetaro-official-logo.png" alt="ゆで太郎の公式ロゴ"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
-<article class="gl-source"><img class="gl-source__screenshot" src="images/cards/yakiniku-king-official-logo.svg" alt="焼肉きんぐの公式ロゴ"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
+<article class="gl-source"><img class="gl-source__screenshot gl-source__logo gl-source__logo-on-dark" src="images/cards/yudetaro-official-logo.png" alt="ゆで太郎の公式ロゴ"><strong class="t-body">ゆで太郎</strong><p class="t-sub">バースデークラブを終了。最後のクーポン発送後、会員情報を消去へ。</p><small class="t-note"><a href="https://yudetaro.jp/バースデークラブ終了のお知らせ/">ゆで太郎システム / 2026年10月28日</a></small></article>
+<article class="gl-source"><img class="gl-source__screenshot gl-source__logo" src="images/cards/yakiniku-king-official-logo.svg" alt="焼肉きんぐの公式ロゴ"><strong class="t-body">焼肉きんぐ</strong><p class="t-sub">漏えい後、公式アプリで保持する個人情報を削減し、新システムへ移行へ。</p><small class="t-note"><a href="https://www.yakiniku-king.jp/news/6877">物語コーポレーション / 2026年10月20日</a></small></article>
 </div>
 <p class="gl-foot t-body">守るだけでなく、そもそも集めない選択。</p>
 <small class="t-note">参考: <a href="https://morasaretter.suke.dev/articles/2026-11-companies-holding-less-data/">漏らされったー / 2026年11月9日</a></small>
@@ -473,8 +473,6 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- _class: media-split current-topic -->
 <!-- _footer: 3. 管理する人が整える、安全に試せる場 > 管理者編 -->
 
-
-
 ## 情報もサービスも日々、変わっていく
 
 - AIサービスの契約や設定
@@ -518,8 +516,6 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 <!-- _class: current-topic roomy-title -->
 <!-- _footer: 4. 作って試し、設計の工夫を発信する -->
 
-
-
 ## 公開する前提で、置く情報を選ぶ
 
 - ビルの入口の鍵が開いていたら？
@@ -529,6 +525,78 @@ lockKeyHash: 4384bcdcae4ffcfc0d6d2e72b3edf3fae1970de086e85013582003e3505c0a05
 - 公開するコードに秘密や実データを置かない
 
 <!-- -->
+
+---
+<!-- _class: current-topic roomy-title ai-section -->
+<!-- _footer:  -->
+
+## 生成AIの話題にも触れてみよう
+
+- 生成AI学習されて怖い？ので使わない。
+- 生成AIなんでも入れちゃう？これも怖い
+
+=> これどっちも良くない。バランス大事。
+
+<!-- -->
+
+---
+<!-- _class: diagram ai-section -->
+<!-- _footer: [※20260224福井商工会議所 生成AI活用LTでの発表より引用](https://speakerdeck.com/n0bisuke2/20260224fu-jing-shang-gong-hui-yi-suo-sheng-cheng-aihuo-yong-lt-number-fcci-number-protoout?slide=25) -->
+
+![OpenClawの流れからみる生成AI活用](images/openclaw-fukui-lt-cover.png)
+
+---
+<!-- _class: diagram ai-section -->
+<!-- _footer: [※20260224福井商工会議所 生成AI活用LTでの発表より引用](https://speakerdeck.com/n0bisuke2/20260224fu-jing-shang-gong-hui-yi-suo-sheng-cheng-aihuo-yong-lt-number-fcci-number-protoout?slide=25) -->
+
+![従来のAIエージェントとOpenClawの比較](images/openclaw-fukui-lt-comparison.png)
+
+---
+<!-- _class: current-topic roomy-title ai-section -->
+<!-- _footer:  -->
+
+## OpenClawやMuse
+
+- パソコンができること全て出来るようになってます。
+- なにそれ怖い？
+
+=> PCを丸っと隔離して動かすをみんなやってます。
+=> NVIDIAもそういう環境を出している。便利なものを安全に使う仕組み。
+=> 自分のPCを丸っと操作されるのは現状あまりオススメできない
+
+<!-- -->
+
+---
+<!-- _class: current-topic roomy-title ai-section -->
+<!-- _footer:  -->
+
+## 各社の規約
+
+- API経由のデータは学習に使わない、としているサービスもある
+- 個人利用では、学習への利用をオプトアウトできるか確認
+- プランは意識する（ChatGPTならBusinessなのかPlusなのか）
+- 学習への利用と、履歴やログの保存は別々に確認
+- どこの会社に信頼を置くか
+    - 情報は渡しすぎない。会社でGoogle Workspaceを使うと決めてるなら、まずその環境のGeminiでできるか考える
+
+いま使っているAIを一つ選んで、自分のプランで<b>「学習に使われるか」「何が残るか」「どこまで情報を渡しているか」</b>を各自で調べてみましょう。規約や設定は割と変わります。
+
+<small class="t-note">参考：<a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">OpenAIのデータ利用方針</a> ／ <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI APIのデータ保存</a> ／ <a href="https://support.google.com/drive/answer/14615114?hl=en-UK">Geminiのデータ保護</a></small>
+
+<!-- -->
+
+
+---
+<!-- _class: current-topic roomy-title ai-section -->
+<!-- _footer:  -->
+
+## 情報の保存先と規約をみよう考えよう
+
+- 生成AI学習されて怖い？
+- 生成AIなんでも入れちゃう？
+
+<!-- -->
+
 
 ---
 <!-- _class: media-split current-topic -->

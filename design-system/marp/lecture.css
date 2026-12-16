@@ -25,6 +25,7 @@ section.current-topic>:is(h1,h2){top:64px}
 section.current-topic.roomy-title{padding-top:calc(120px + var(--space-2))}
 section.current-topic.roomy-title>:is(h1,h2){top:calc(var(--space-8) + var(--space-2))}
 section.panel{background:var(--surface-panel)}
+section.ai-section{background:var(--note-fill)}
 /* 部品を指定しないスライドと補足、目次は、見出しの下で本文を縦の中央に置く（#13） */
 section:not([class]),section.panel,section.agenda{display:flex;flex-direction:column;justify-content:center}
 /* current-topic が付いた通常スライドも、見出しの下の本文を縦中央に置く */
@@ -121,6 +122,7 @@ section.era-map{padding:0}
 .gl-source p{margin:0}
 .gl-source small{color:var(--ink-muted);margin-top:auto}
 .gl-source__screenshot{display:block;width:100%;height:220px;object-fit:contain;object-position:center;border:1px solid var(--rule);background:var(--surface-panel)}
+.gl-source__logo{align-self:center;max-width:320px;height:144px;padding:var(--space-2)}
 .gl-source__logo-on-dark{background:var(--tag-bg)}
 /* tool-gallery */
 .gl-tool{text-align:center;display:flex;flex-direction:column;gap:var(--space-1);margin-top:var(--space-3)}
