@@ -23,6 +23,14 @@
         "decks"
       ],
       "port": 4173
+    },
+    {
+      "name": "start",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start"
+      ],
+      "port": 4173
     }
   ]
 }

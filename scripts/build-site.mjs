@@ -6,14 +6,21 @@
 //   /all.json    一覧の API
 // PDF とサムネイルは別の GitHub Actions で生成し、Pages 公開に含める。
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, normalize, relative, sep } from 'node:path';
+import { basename, dirname, join, normalize, relative, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { applySlideAdjustments, kindOf, lockedSlideIndices, parseDeck, renderArticle, renderSlides } from './lib/deck.mjs';
 import { buildVariants, findVariantMasters } from './lecture/build-variants.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
+// --out <フォルダ> で出力先を変えられる（npm start は dist-start/ に出し、npm run deck の dist/ と分ける）
+const outIndex = process.argv.indexOf('--out');
+const DIST = outIndex >= 0 ? resolve(ROOT, process.argv[outIndex + 1]) : join(ROOT, 'dist');
+// 出力先は組み立て前に消すので、リポジトリ直下の dist で始まるフォルダだけを許す
+if (dirname(DIST) !== ROOT || !/^dist(-[a-z0-9-]+)?$/.test(basename(DIST))) {
+  console.error(`エラー: --out にはリポジトリ直下の dist または dist-○○ を指定してください（${process.argv[outIndex + 1]}）`);
+  process.exit(1);
+}
 const DECKS = join(ROOT, 'decks');
 const MAX_PDF_MB = 90; // GitHub は 100MB を超えるファイルを受け付けない
 const MOVE_UNUSED = process.argv.includes('--move-unused');
@@ -389,12 +396,14 @@ const CONTACTS = [
   ['Qiita', 'qiita.com/n0bisuke', 'https://qiita.com/n0bisuke'],
   ['GitHub', 'github.com/n0bisuke', 'https://github.com/n0bisuke'],
 ];
-const contactWidget = `<details class="contact">
+// 鍵をかけたデッキのページには GitHub へのリンクを置かない
+const contactMenu = (withGitHub = true) => `<details class="contact">
   <summary>お問い合わせはこちら</summary>
   <ul>
-${CONTACTS.map(([label, sub, url]) => `    <li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<small>${esc(sub)}</small></a></li>`).join('\n')}
+${CONTACTS.filter(([label]) => withGitHub || label !== 'GitHub').map(([label, sub, url]) => `    <li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<small>${esc(sub)}</small></a></li>`).join('\n')}
   </ul>
 </details>`;
+const contactWidget = contactMenu();
 const YEAR = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }).slice(0, 4);
 const siteFoot = (extra = '') => `  <footer class="site-foot">${extra ? `<p>${extra}</p>` : ''}<p>© ${YEAR} 菅原のびすけ</p></footer>`;
 
@@ -529,7 +538,7 @@ ${d.hasSensitiveContent ? '' : `<meta property="og:image" content="${esc(urlOf(d
 <main${d.unlisted === true ? ` data-lt-gated="" data-lt-lock-id="${esc(d.id)}"` : ''}>
   <div class="site-top">
     ${avatarBlock(rootPrefix, '<p class="site-name">LT スライド</p>')}
-    <a class="btn" href="https://github.com/n0bisuke/lt" target="_blank" rel="noopener">GitHub リポジトリ</a>
+${d.hasSensitiveContent ? '' : `    <a class="btn" href="https://github.com/n0bisuke/lt" target="_blank" rel="noopener">GitHub リポジトリ</a>`}
   </div>
   <article class="detail">
     <div class="player"><iframe src="slides/" title="${esc(d.title)}" allowfullscreen></iframe></div>
@@ -540,7 +549,7 @@ ${d.hasSensitiveContent ? '' : `<meta property="og:image" content="${esc(urlOf(d
       <div class="end">
         <button class="btn" id="full" type="button">全画面</button>
       ${commentForm ? `<button class="btn" id="comment-open" type="button">このスライドにコメントを送る</button>` : ''}
-      ${d.unlisted === true ? '' : d.hasPdf ? `<a class="btn" href="${encodeURIComponent(d.id)}.pdf" download>PDF</a>` : d.isMarkdown ? `<a class="btn" id="pdf-link" href="${pdfRequestUrl(d)}" target="_blank" rel="noopener">PDFを生成</a>` : ''}
+      ${d.hasSensitiveContent ? '' : d.hasPdf ? `<a class="btn" href="${encodeURIComponent(d.id)}.pdf" download>PDF</a>` : d.isMarkdown ? `<a class="btn" id="pdf-link" href="${pdfRequestUrl(d)}" target="_blank" rel="noopener">PDFを生成</a>` : ''}
       </div>
     </div>
     <h1>${esc(d.title)}</h1>
@@ -550,7 +559,7 @@ ${versionSelector ? `    ${versionSelector}\n` : ''}
 ${d.article ? `    <div class="article">\n${d.article}\n    </div>\n` : ''}  </article>
 ${siteFoot()}
 </main>
-${d.unlisted === true ? '' : contactWidget}
+${d.unlisted === true ? '' : contactMenu(!d.hasSensitiveContent)}
 ${commentForm ? `<dialog class="comment-dialog" id="comment-dialog" aria-labelledby="comment-dialog-title">
   <form id="comment-form" action="${esc(commentForm.url)}" method="get" target="_blank">
     <input type="hidden" name="usp" value="pp_url">
@@ -760,4 +769,4 @@ writeFileSync(join(DIST, 'all.json'), JSON.stringify({
 }, null, 2) + '\n');
 
 for (const w of warnings) console.log(`注意: ${w}`);
-console.log(`dist/ に ${published.length} 本のデッキを出力しました${published.length ? `: ${published.map((d) => d.id).join(', ')}` : ''}`);
+console.log(`${relative(ROOT, DIST)}/ に ${published.length} 本のデッキを出力しました${published.length ? `: ${published.map((d) => d.id).join(', ')}` : ''}`);

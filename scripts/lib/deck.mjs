@@ -35,6 +35,35 @@ export function lockedSlideIndices(md) {
   });
 }
 
+// 「1:30」「90s」「90秒」「2m」「2分」「1分30秒」を秒にする。読めなければ null
+export function parseSeconds(value) {
+  const v = String(value ?? '').trim();
+  let m;
+  if ((m = /^(\d+):([0-5]\d)$/.exec(v))) return Number(m[1]) * 60 + Number(m[2]);
+  if ((m = /^(\d+(?:\.\d+)?)\s*(?:s|sec|秒)$/i.exec(v))) return Math.round(Number(m[1]));
+  if ((m = /^(\d+(?:\.\d+)?)\s*(?:m|min|分)$/i.exec(v))) return Math.round(Number(m[1]) * 60);
+  if ((m = /^(\d+)\s*分\s*(\d+)\s*秒$/.exec(v))) return Number(m[1]) * 60 + Number(m[2]);
+  return null;
+}
+
+// 発表タイマー用の予定。front matter の duration（話す時間、分）と qa（質疑、分）、
+// 各スライドの <!-- time: 1:30 --> は1枚あたりの予定
+export function slideTiming(md) {
+  const { meta, body } = parseDeck(md);
+  const minutes = (value) => value === undefined || value === '' ? null
+    : /^\d+(\.\d+)?$/.test(String(value)) ? Math.round(Number(value) * 60) : parseSeconds(value);
+  // 書いていなければ、時間別の版はフォルダ名の時間、LT は5分。講演は書いたときだけ
+  const fromPath = (/(\d+)min\/?$/.exec(String(meta.path ?? '')) ?? [])[1];
+  const duration = minutes(meta.duration ?? fromPath) ?? (kindOf(meta) === 'LT' ? 5 * 60 : null);
+  // 質疑の時間（分）。話す時間が終わったら、タイマーが質疑の残り時間に切り替わる
+  const qa = minutes(meta.qa);
+  const times = splitLines(body).map((slide) => {
+    const m = /<!--\s*time\s*:\s*([^>]*?)\s*-->/.exec(slide);
+    return m ? parseSeconds(m[1]) : null;
+  });
+  return { duration, qa, times, date: meta.date ? String(meta.date) : null };
+}
+
 export function parseDeck(md) {
   const src = md.replace(/\r\n/g, '\n');
   const fm = /^---\n([\s\S]*?)\n---\n?/.exec(src);
@@ -58,6 +87,11 @@ export function renderSlides(md, { title = '', assetPrefix = '../../design-syste
   marp.themeSet.default = lt;
   const { html, css } = marp.render(md);
   const count = (html.match(/<svg\b[^>]*\bdata-marpit-svg/g) ?? []).length;
+  // 枚数が合わないときは1枚ごとの時間を使わず、全体の時間だけ渡す
+  const timing = slideTiming(md);
+  if (timing.times.length !== count) timing.times = [];
+  const hasTiming = timing.duration || timing.times.some(Boolean);
+  const timingScript = hasTiming ? `<script type="application/json" id="lt-timing">${JSON.stringify(timing).replace(/</g, '\\u003c')}</script>\n` : '';
   const esc = title.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   return {
     count,
@@ -73,7 +107,7 @@ export function renderSlides(md, { title = '', assetPrefix = '../../design-syste
 <script src="${assetPrefix}/project/components/bundle.js"></script>
 </head>
 <body>
-<main class="lt-deck">
+${timingScript}<main class="lt-deck">
 ${html}
 </main>
 <script>IoTLT.Deck.mount();</script>

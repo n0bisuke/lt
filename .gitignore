@@ -9,6 +9,7 @@ node_modules/
 
 # 生成物
 dist/
+dist-start/
 design-system/tokens.css
 decks/**/deck.html
 decks/**/*.pdf

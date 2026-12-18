@@ -10,6 +10,7 @@
   "scripts": {
     "deploy": "node scripts/deploy.mjs",
     "deck": "node scripts/preview-deck.mjs",
+    "start": "node scripts/preview-site.mjs",
     "export-pdf": "node scripts/export-pdf.mjs",
     "fetch-external": "node scripts/fetch-external.mjs",
     "qr": "node scripts/generate-qr.mjs",

@@ -82,29 +82,72 @@ window.IoTLT = (function () {
       gateInput.value = event.data.phrase;
       gate.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     });
+    // デッキに書いた発表時間（duration）と1枚ごとの時間（<!-- time: 1:30 -->）。ビルド時に埋め込まれる
+    var timing = null;
+    try {
+      var timingEl = document.getElementById('lt-timing');
+      if (timingEl) timing = JSON.parse(timingEl.textContent);
+    } catch (e) { timing = null; }
+    var timerApi = null;
+    // mode: 'stopwatch' / 'timer10' などの URL 指定、または 'auto'（デッキの duration を使う）
     function mountTimer(mode) {
-      if (window.LT_PREVIEW_DECK || document.getElementById('lt-presentation-timer')) return;
-      var duration = mode === 'timer5' ? 5 * 60 * 1000 : mode === 'timer10' ? 10 * 60 * 1000 : null;
-      var key = 'lt-presentation-timer:' + location.pathname + ':' + mode;
+      if (window.LT_PREVIEW_DECK || document.getElementById('lt-presentation-timer')) return null;
+      var minutes = /^timer(\d{1,3})$/.exec(mode);
+      // talk: 話す時間、qa: 質疑の時間。カウントダウンは talk + qa を数え、予定とペースは talk で立てる
+      var talk = null;
+      if (minutes && Number(minutes[1]) > 0) talk = Number(minutes[1]) * 60 * 1000;
+      else if (mode === 'auto' && timing && timing.duration) talk = timing.duration * 1000;
+      var qa = mode === 'auto' && timing && timing.qa > 0 ? timing.qa * 1000 : 0;
+      var duration = talk === null ? null : talk + qa;
+      var key = 'lt-presentation-timer:' + location.pathname + ':' + mode + (mode === 'auto' ? duration : '');
       var timer = document.createElement('div');
       timer.id = 'lt-presentation-timer';
       timer.setAttribute('role', 'group');
-      timer.setAttribute('aria-label', mode === 'stopwatch' ? 'ストップウォッチ' : (duration / 60000) + '分タイマー');
-      timer.innerHTML = '<span class="lt-timer-mode"></span><button type="button" data-action="toggle"></button><time aria-live="off"></time><button type="button" data-action="reset" aria-label="タイマーをリセット" title="タイマーをリセット">↺</button>';
+      timer.setAttribute('aria-label', duration === null ? 'ストップウォッチ' : clock(duration) + 'のタイマー');
+      timer.innerHTML = '<span class="lt-timer-mode"></span><button type="button" data-action="toggle"></button><time aria-live="off"></time><button type="button" data-action="reset" aria-label="タイマーをリセット" title="タイマーをリセット">↺</button><button type="button" class="lt-timer-pace-toggle" data-action="pace" title="ペース表示の切り替え（P キー）">ペース</button><span class="lt-timer-pace" aria-live="off"></span>';
       document.body.appendChild(timer);
       var modeLabel = timer.querySelector('.lt-timer-mode');
       var toggle = timer.querySelector('[data-action="toggle"]');
       var display = timer.querySelector('time');
-      modeLabel.textContent = mode === 'stopwatch' ? '計測' : (duration / 60000) + '分';
-      var state = duration === null ? { elapsed: 0, startedAt: null } : { remaining: duration, startedAt: null };
+      var paceToggle = timer.querySelector('[data-action="pace"]');
+      var paceLabel = timer.querySelector('.lt-timer-pace');
+      // ペース表示の ON/OFF は全デッキ共通で覚える
+      var paceKey = 'lt-presentation-pace';
+      var paceOn = true;
+      try { paceOn = localStorage.getItem(paceKey) !== 'off'; } catch (e) {}
+      var talkLabel = talk === null ? '計測' : Math.round(talk / 60000) + '分';
+      modeLabel.textContent = talkLabel;
+      var fresh = function () { return duration === null ? { elapsed: 0, startedAt: null } : { remaining: duration, startedAt: null }; };
+      var state = fresh();
       try {
         var saved = JSON.parse(localStorage.getItem(key) || 'null');
         if (saved && Number.isFinite(duration === null ? saved.elapsed : saved.remaining)) state = saved;
       } catch (e) {}
+      // 各スライドを話し終える予定の時刻（ms）。時間を書いていないスライドは、残りの時間を均等に分ける。
+      // タイマーは表紙から進んだときに始まるので、表紙は0秒として数える
+      var plan = (function () {
+        var n = slides.length;
+        var times = (timing && Array.isArray(timing.times) && timing.times.length === n ? timing.times : []).slice();
+        for (var k = 0; k < n; k++) if (!(times[k] > 0)) times[k] = null;
+        if (n > 1) times[0] = 0;
+        var known = 0, unset = 0;
+        for (var i = 0; i < n; i++) { if (times[i] === null) unset++; else known += times[i] * 1000; }
+        var total = talk;
+        if (total === null) {
+          if (!known) return null; // ストップウォッチで時間の指定もなければ、予定は立てない
+          var timed = n - unset - (n > 1 ? 1 : 0);
+          total = unset && timed > 0 ? known + known / timed * unset : known;
+        }
+        var each = unset ? Math.max(0, total - known) / unset : 0;
+        var ends = [], sum = 0;
+        for (var j = 0; j < n; j++) { sum += times[j] === null ? each : times[j] * 1000; ends.push(sum); }
+        return ends;
+      })();
       function valueNow() {
         var passed = state.startedAt ? Date.now() - state.startedAt : 0;
         return duration === null ? state.elapsed + passed : Math.max(0, state.remaining - passed);
       }
+      function elapsedNow() { return duration === null ? valueNow() : duration - valueNow(); }
       function render() {
         var value = valueNow();
         if (duration !== null && value <= 0 && state.startedAt) {
@@ -113,36 +156,134 @@ window.IoTLT = (function () {
           value = 0;
           try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
         }
-        var seconds = Math.floor(value / 1000);
-        display.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+        // 質疑があるときは、話す時間の残りを出す。話す時間を過ぎたら、最後の1枚なら質疑の残り、まだ途中なら超過を出す
+        var phase = 'talk';
+        var shown = value;
+        if (qa) {
+          var talkLeft = value - qa;
+          var onLast = (index || 0) >= slides.length - 1;
+          if (talkLeft > 0) shown = talkLeft;
+          else if (onLast) { phase = 'qa'; shown = value; }
+          else { phase = 'over'; shown = -talkLeft; }
+        }
+        timer.setAttribute('data-phase', phase);
+        modeLabel.textContent = phase === 'qa' ? '質疑' : talkLabel;
+        // 話す時間の残り2分で、まとめに入る合図として全体を赤くする
+        timer.toggleAttribute('data-wrap-up', talk !== null && phase === 'talk' && (qa ? value - qa : value) <= 120000 && (qa ? value - qa : value) > 0 && state.startedAt !== null);
+        var seconds = Math.floor(shown / 1000);
+        display.textContent = (phase === 'over' ? '+' : '') + String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
         var running = Boolean(state.startedAt);
         toggle.textContent = running ? 'Ⅱ' : '▶';
         toggle.setAttribute('aria-label', running ? 'タイマー一時停止' : 'タイマー開始');
         toggle.title = running ? 'タイマー一時停止' : 'タイマー開始';
+        renderPace(value, phase);
       }
+      // 予定と比べて、遅れ・先行・この1枚の残り時間を出す
+      function renderPace(value, phase) {
+        paceToggle.setAttribute('aria-pressed', String(paceOn));
+        paceLabel.hidden = !paceOn;
+        timer.removeAttribute('data-pace');
+        var i = Math.max(0, Math.min(slides.length - 1, index || 0));
+        if (phase === 'over') {
+          // 話しすぎで質疑の時間を使っている。ペース表示を消していても出す
+          timer.setAttribute('data-pace', 'behind');
+          paceLabel.hidden = false;
+          paceLabel.textContent = '話しすぎ・質疑あと' + clock(value) + '・残り' + (slides.length - i) + '枚';
+          return;
+        }
+        if (!paceOn) return;
+        if (phase === 'qa') {
+          paceLabel.textContent = '質疑応答';
+          return;
+        }
+        if (!plan) {
+          paceLabel.textContent = i > 0 ? '1枚平均 ' + clock(value / i) : (i + 1) + '/' + slides.length + '枚';
+          return;
+        }
+        if (duration !== null && value <= 0 && !qa) {
+          paceLabel.textContent = '時間切れ・残り' + (slides.length - i) + '枚';
+          timer.setAttribute('data-pace', 'behind');
+          return;
+        }
+        var e = elapsedNow();
+        var begin = i > 0 ? plan[i - 1] : 0;
+        var end = plan[i];
+        if (e > end + 3000) {
+          paceLabel.textContent = clock(e - end) + ' 遅れ';
+          timer.setAttribute('data-pace', 'behind');
+        } else if (e < begin - 3000) {
+          paceLabel.textContent = clock(begin - e) + ' 先行';
+          timer.setAttribute('data-pace', 'ahead');
+        } else if (!state.startedAt && e === 0) {
+          paceLabel.textContent = i === 0 ? '次へ進むと開始' : 'この1枚 ' + clock(end - begin);
+        } else {
+          paceLabel.textContent = 'この1枚 あと' + clock(Math.max(0, end - e));
+        }
+      }
+      paceToggle.addEventListener('click', function () {
+        paceOn = !paceOn;
+        try { localStorage.setItem(paceKey, paceOn ? 'on' : 'off'); } catch (e) {}
+        render();
+      });
+      addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || (gate && !gate.hidden)) return;
+        if (e.key === 'p' || e.key === 'P') paceToggle.click();
+        // T でタイマーごと隠す・出す
+        if (e.key === 't' || e.key === 'T') timer.hidden = !timer.hidden;
+      });
       function saveAndRender() {
         try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
         render();
+      }
+      function start() {
+        if (state.startedAt || (duration !== null && state.remaining <= 0)) return;
+        state.startedAt = Date.now();
+        saveAndRender();
       }
       toggle.addEventListener('click', function () {
         if (state.startedAt) {
           if (duration === null) state.elapsed = valueNow();
           else state.remaining = valueNow();
           state.startedAt = null;
-        } else if (duration === null || state.remaining > 0) {
-          state.startedAt = Date.now();
-        }
-        saveAndRender();
+          saveAndRender();
+        } else start();
       });
       timer.querySelector('[data-action="reset"]').addEventListener('click', function () {
-        state = duration === null ? { elapsed: 0, startedAt: null } : { remaining: duration, startedAt: null };
+        state = fresh();
         saveAndRender();
       });
       render();
       window.setInterval(render, 250);
+      return {
+        // 表紙から次へ進んだら、まだ一度も動かしていないタイマーを自動で始める
+        onSlide: function (i) {
+          if (i > 0 && !state.startedAt && elapsedNow() === 0) start();
+          else render();
+        }
+      };
     }
+    function clock(ms) {
+      var sec = Math.max(0, Math.round(ms / 1000));
+      return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    }
+    // ページ送りで URL が #3 などに変わるので、再読み込みしても同じタブではタイマーを出し続ける
+    var timerModeKey = 'lt-presentation-timer-mode:' + location.pathname;
     var timerMode = location.hash.slice(1);
-    if (timerMode === 'stopwatch' || timerMode === 'timer5' || timerMode === 'timer10') mountTimer(timerMode);
+    var isTimerMode = function (m) { return m === 'stopwatch' || /^timer\d{1,3}$/.test(m); };
+    var timerOff = timerMode === 'notimer';
+    if (timerOff) { try { sessionStorage.setItem(timerModeKey, 'off'); } catch (e) {} timerMode = ''; }
+    if (!isTimerMode(timerMode)) {
+      try { var remembered = sessionStorage.getItem(timerModeKey) || ''; if (remembered === 'off') timerOff = true; else timerMode = remembered; } catch (e) { timerMode = ''; }
+    }
+    if (isTimerMode(timerMode)) {
+      try { sessionStorage.setItem(timerModeKey, timerMode); } catch (e) {}
+      timerApi = mountTimer(timerMode);
+    } else if (!timerOff && timing && timing.duration && window.parent === window) {
+      // 発表の当日か、自分のPC（localhost）で開いたときは、設定なしでタイマーを出す
+      var today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+      var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (local || timing.date === today) timerApi = mountTimer('auto');
+    }
     if (/[?&]overview\b/.test(location.search)) {
       html.classList.add('lt-deck-overview');
       deck.classList.add('lt-deck--overview');
@@ -186,6 +327,7 @@ window.IoTLT = (function () {
       }
       slides.forEach(function (s, n) { s.classList.toggle('is-active', n === index); });
       history.replaceState(null, '', '#' + (index + 1));
+      if (timerApi) timerApi.onSlide(index);
     }
     addEventListener('resize', fit);
     addEventListener('keydown', function (e) {
