@@ -27,6 +27,12 @@ const MOVE_UNUSED = process.argv.includes('--move-unused');
 const PREVIEW = process.argv.includes('--preview');
 const REQUIRE_ARTIFACTS = process.argv.includes('--require-artifacts');
 const SKIP_VARIANTS = process.argv.includes('--skip-variants');
+const onlyDirArg = process.argv.indexOf('--only-dir');
+const ONLY_DIR = onlyDirArg >= 0 ? resolve(ROOT, process.argv[onlyDirArg + 1] ?? '') : null;
+if (ONLY_DIR && (dirname(ONLY_DIR) !== DECKS && !ONLY_DIR.startsWith(DECKS + sep))) {
+  console.error('--only-dir には decks/ 内のデッキフォルダを指定してください');
+  process.exit(1);
+}
 const SITE_TITLE = 'LT スライド - 菅原のびすけ';
 const SITE_CONFIG = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
 const GA_ID = SITE_CONFIG.analytics?.measurementId;
@@ -55,7 +61,7 @@ function allFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? allFiles(join(dir, e.name)) : [join(dir, e.name)]));
 }
 
-rmSync(DIST, { recursive: true, force: true });
+if (!ONLY_DIR) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
 function collectDeckDirs(dir) {
@@ -71,7 +77,7 @@ function collectDeckDirs(dir) {
 
 const published = [];
 const shared = new Set();
-for (const dir of collectDeckDirs(DECKS)) {
+for (const dir of collectDeckDirs(DECKS).filter((dir) => !ONLY_DIR || resolve(dir) === ONLY_DIR)) {
   const folderName = basename(dir);
   const mdPath = join(dir, 'deck.md');
   const metaPath = join(dir, 'deck.json');
@@ -224,7 +230,7 @@ for (const dir of collectDeckDirs(DECKS)) {
 
 if (errors.length) {
   for (const e of errors) console.error(`エラー: ${e}`);
-  rmSync(DIST, { recursive: true, force: true });
+  if (!ONLY_DIR) rmSync(DIST, { recursive: true, force: true });
   process.exit(1);
 }
 
@@ -481,7 +487,7 @@ const cards = [
   ...external.map((d) => ({ date: d.date, order: 1, html: externalCard(d) })),
 ].sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order).map((c) => c.html).join('\n');
 
-writeFileSync(join(DIST, 'index.html'), `<!doctype html>
+if (!ONLY_DIR) writeFileSync(join(DIST, 'index.html'), `<!doctype html>
 <html lang="ja">
 <head>
 ${headCommon('')}
@@ -745,7 +751,7 @@ ${d.unlisted === true ? `<dialog class="comment-dialog access-dialog" id="access
 writeFileSync(join(DIST, '.nojekyll'), '');
 
 // ---------- API。項目の削除や意味の変更をするときは version を上げる ----------
-writeFileSync(join(DIST, 'all.json'), JSON.stringify({
+if (!ONLY_DIR) writeFileSync(join(DIST, 'all.json'), JSON.stringify({
   version: 1,
   decks: published.filter((d) => d.unlisted !== true).map((d) => {
     const url = urlOf(d);
