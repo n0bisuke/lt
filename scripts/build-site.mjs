@@ -85,6 +85,14 @@ for (const dir of collectDeckDirs(DECKS).filter((dir) => !ONLY_DIR || resolve(di
   if (!isMd && !existsSync(metaPath)) continue;
   const source = isMd ? readFileSync(mdPath, 'utf8') : null;
   const meta = isMd ? parseDeck(source).meta : JSON.parse(readFileSync(metaPath, 'utf8'));
+  if (meta.published === true && folderName.startsWith('mikoukai_')) {
+    errors.push(`${relative(DECKS, dir)}: 公開前にフォルダ名から mikoukai_ を外してください`);
+    continue;
+  }
+  if (meta.published !== true && !folderName.startsWith('mikoukai_') && !folderName.startsWith('sample_')) {
+    errors.push(`${relative(DECKS, dir)}: 未公開デッキのフォルダ名は mikoukai_ で始めてください`);
+    continue;
+  }
   if (meta.published !== true && !PREVIEW) continue;
   const isVariantMaster = isMd && meta.variants === true;
   const id = meta.id ?? folderName;

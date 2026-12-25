@@ -13,11 +13,13 @@ const MAX_EDGE = 2400;
 const args = process.argv.slice(2);
 const titleAt = args.indexOf('--title');
 const title = titleAt >= 0 ? args[titleAt + 1] : '';
-const name = args.find((a, i) => !a.startsWith('--') && (titleAt < 0 || i !== titleAt + 1));
-if (!name || !/^\d{8}_[a-z0-9-]+$/.test(name)) {
+const inputName = args.find((a, i) => !a.startsWith('--') && (titleAt < 0 || i !== titleAt + 1));
+const baseName = inputName?.startsWith('mikoukai_') ? inputName.slice('mikoukai_'.length) : inputName;
+if (!baseName || !/^\d{8}_[a-z0-9-]+$/.test(baseName)) {
   console.error('usage: node scripts/new-deck.mjs <YYYYMMDD_英小文字の名前> [--title "発表タイトル"]');
   process.exit(1);
 }
+const name = `mikoukai_${baseName}`;
 
 const hasSips = (() => {
   try { execFileSync('sips', ['--help'], { stdio: 'ignore' }); return true; } catch { return false; }
@@ -123,14 +125,14 @@ const notes = join(deck, 'notes');
 const used = join(INBOX, '_used', name);
 mkdirSync(images, { recursive: true });
 
-const tag = name.slice(0, 8);
+const tag = baseName.slice(0, 8);
 const dateIso = `${tag.slice(0, 4)}-${tag.slice(4, 6)}-${tag.slice(6, 8)}`;
 const AVATAR = '../../design-system/project/assets/Logos/nobisuke-avatar.jpg';
 if (!existsSync(join(deck, 'deck.md')) && !existsSync(join(deck, 'index.html'))) {
   writeFileSync(join(deck, 'deck.md'), `---
 marp: true
 theme: iotlt
-title: ${title || name}
+title: ${title || baseName}
 date: ${dateIso}
 event: "#IoTLT"
 eventUrl: ""
@@ -139,7 +141,7 @@ published: false
 
 <!-- _class: title -->
 
-# ${title || name}
+# ${title || baseName}
 
 <div class="lt-author">
   <img class="lt-avatar" src="${AVATAR}" alt="">

@@ -9,10 +9,12 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : ''; };
-const [pdf, name] = args;
+const [pdf, inputName] = args;
+const baseName = inputName?.startsWith('mikoukai_') ? inputName.slice('mikoukai_'.length) : inputName;
+const name = baseName ? `mikoukai_${baseName}` : '';
 const title = flag('--title');
 const event = flag('--event') || '#IoTLT';
-if (!pdf || !existsSync(pdf) || !/^\d{8}_[a-z0-9-]+$/.test(name ?? '') || !title) {
+if (!pdf || !existsSync(pdf) || !/^\d{8}_[a-z0-9-]+$/.test(baseName ?? '') || !title) {
   console.error('usage: node scripts/import-pdf.mjs <pdf> <YYYYMMDD_英小文字の名前> --title "発表タイトル" [--event "#IoTLT"]');
   process.exit(1);
 }
@@ -57,7 +59,7 @@ ${slides}
 </body>
 </html>
 `);
-writeFileSync(join(deck, 'deck.json'), JSON.stringify({ title, date: `${name.slice(0, 4)}-${name.slice(4, 6)}-${name.slice(6, 8)}`, event, eventUrl: flag('--event-url'), source: 'pdf', published: false }, null, 2) + '\n');
+writeFileSync(join(deck, 'deck.json'), JSON.stringify({ title, date: `${baseName.slice(0, 4)}-${baseName.slice(4, 6)}-${baseName.slice(6, 8)}`, event, eventUrl: flag('--event-url'), source: 'pdf', published: false }, null, 2) + '\n');
 // PDF のほうが新しい状態にして、公開チェックの「PDF が古い」を避ける
 execFileSync('touch', [join(deck, `${name}.pdf`)]);
 console.log(`decks/${name}（${texts.length} 枚）`);

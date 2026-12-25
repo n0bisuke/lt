@@ -6,6 +6,7 @@ node_modules/
 .env
 .env.*
 .claude/settings.local.json
+.lt-drafts/
 
 # 生成物
 dist/
@@ -21,6 +22,7 @@ inbox/*
 # スライドに使っていない素材とメモ
 decks/*/notes/
 decks/*/unused/
+decks/mikoukai_*/
 
 # annotate-screenshot スキルの作業フォルダ（Gyazo からダウンロードした画像と注釈）
 .annotate-work/

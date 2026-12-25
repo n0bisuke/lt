@@ -14,6 +14,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DECKS = join(ROOT, 'decks');
 const args = process.argv.slice(2);
 const changedOnly = args.includes('--changed');
+const thumbnailOnly = args.includes('--thumbnail-only');
+const missingThumbnailsOnly = args.includes('--missing-thumbnails');
 const arg = args.find((value) => !value.startsWith('--'));
 function collectDeckDirs(dir) {
   const entries = readdirSync(dir, { withFileTypes: true });
@@ -145,6 +147,10 @@ async function exportDeck(dir, browser) {
     }
     await page.emulateMedia({ media: 'screen' });
     await page.locator('.lt-pdf-slide').first().screenshot({ path: thumbnailPath, animations: 'disabled' });
+    if (thumbnailOnly) {
+      console.log(`${relative(ROOT, dir)}: サムネイルを出力しました（PDFなし）`);
+      return;
+    }
     await page.emulateMedia({ media: 'print' });
     const pdf = await page.pdf({
       path: outputPath,
@@ -197,6 +203,11 @@ if (changedOnly && !arg) {
     });
     console.log(`変更に合わせてPDFを書き出します（${dirs.length}本）。`);
   }
+}
+
+if (missingThumbnailsOnly) dirs = dirs.filter((dir) => !existsSync(join(dir, 'thumbnail.png')));
+if (thumbnailOnly && missingThumbnailsOnly) {
+  console.log(`サムネイルがないデッキだけを対象にします（${dirs.length}本）。`);
 }
 
 if (dirs.length) {

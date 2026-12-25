@@ -5,14 +5,12 @@ title: 京王ライナーで電波を測ってみた
 date: 2026-10-31
 event: IoTLT vol.140 @京王ライナー
 eventUrl: https://iotlt.connpass.com/event/410319/
-published: false
+published: true
 ---
 
 <!-- _class: title -->
 
 # 京王ライナーで電波を測ってみた
-
-<div class="lt-slot lt-label">写真: 京王ライナー車内または走行中の様子（公開できる写真は未確認）</div>
 
 <div class="lt-author">
   <img class="lt-avatar" src="../../design-system/project/assets/Logos/nobisuke-avatar.jpg" alt="">
@@ -266,11 +264,9 @@ AndroidとブラウザをBLEで直接つなぐ
 - GPS・セル・通信のカード表示を実機で確認
 - 軌跡やグラフの連携はまだ未確認
 
-<div class="lt-slot lt-label">スクショ: 個人情報を隠したライブ受信画面</div>
-
 > 参考: https://n0bisuke.github.io/KeioRideLogger/slide/?n=1
 
-<!-- 実機からブラウザへのBLE受信とGPS・セル・通信カードの表示は確認済みです。軌跡・グラフとの連携と切断試験は未確認です。公開できるスクリーンショットは、GPS座標・Cell ID・時刻を隠してから差し込みます。 -->
+<!-- 実機からブラウザへのBLE受信とGPS・セル・通信カードの表示は確認済みです。軌跡・グラフとの連携と切断試験は未確認です。参考ページに実装画面があります。 -->
 
 ---
 

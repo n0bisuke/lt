@@ -34,6 +34,16 @@ try {
 // 未完成のデッキ（lt-slot や【要確認】が残っているなど）があればここで止まる
 try {
   run('node', 'scripts/build-tokens.mjs');
+  const thumbnails = spawnSync('node', ['scripts/export-pdf.mjs', '--thumbnail-only', '--missing-thumbnails'], { cwd: ROOT, encoding: 'utf8' });
+  if (thumbnails.status === 0) {
+    if (thumbnails.stdout) process.stdout.write(thumbnails.stdout);
+    if (thumbnails.stderr) process.stderr.write(thumbnails.stderr);
+  } else if (`${thumbnails.stderr}\n${thumbnails.stdout}`.includes('Playwright の Chromium を起動できません')) {
+    console.error('注意: ローカルでサムネイルを生成できませんでした。Pages Actions で不足分を生成します。');
+  } else {
+    process.stderr.write(thumbnails.stderr || thumbnails.stdout || 'サムネイル生成に失敗しました。');
+    process.exit(thumbnails.status ?? 1);
+  }
   run('node', 'scripts/build-site.mjs', ...(dryRun ? [] : ['--move-unused']));
 } catch {
   console.error('サイトを組み立てられなかったので、コミットしていません。');
@@ -41,9 +51,24 @@ try {
 }
 
 const decks = readdirSync(join(ROOT, 'decks'), { withFileTypes: true }).filter((e) => e.isDirectory());
+try {
+  run('node', 'scripts/private-drafts.mjs', 'encrypt');
+} catch {
+  console.error('未公開デッキを暗号化できなかったので、コミットしていません。');
+  process.exit(1);
+}
+
 const published = decks.filter((e) => isPublished(join(ROOT, 'decks', e.name))).map((e) => e.name);
 const drafts = decks.map((e) => e.name).filter((n) => !published.includes(n));
-const paths = [['.', ':(exclude)decks'], ...published.map((n) => [`decks/${n}`])];
+const draftDirs = decks.filter((e) => e.name.startsWith('mikoukai_')).map((e) => e.name);
+const encryptedTracked = spawnSync('git', ['ls-files', '--', 'drafts-encrypted'], { cwd: ROOT, encoding: 'utf8' }).stdout?.trim();
+const hasEncryptedFiles = existsSync(join(ROOT, 'drafts-encrypted'))
+  && readdirSync(join(ROOT, 'drafts-encrypted')).some((name) => name.endsWith('.json.enc'));
+const paths = [
+  ['.', ':(exclude)decks'],
+  ...published.map((n) => [`decks/${n}`]),
+  ...(hasEncryptedFiles || encryptedTracked ? [['drafts-encrypted']] : []),
+];
 
 // 取り除かれた公開デッキも削除としてコミットする。未公開デッキの削除は含めない。
 const deleted = spawnSync('git', ['ls-files', '--deleted', '-z', '--', 'decks'], { cwd: ROOT, encoding: 'utf8' }).stdout;
@@ -76,13 +101,19 @@ for (const name of published) {
 
 if (dryRun) {
   for (const p of paths) run('git', 'add', '-A', '-n', '--', ...p);
+  for (const name of draftDirs) run('git', 'rm', '-r', '--cached', '--dry-run', '--ignore-unmatch', '--', `decks/${name}`);
   console.log(`未公開のためコミットしないデッキ: ${drafts.join(', ') || 'なし'}`);
   process.exit(0);
 }
 
+for (const name of draftDirs) run('git', 'rm', '-r', '--cached', '--ignore-unmatch', '--', `decks/${name}`);
 for (const p of paths) run('git', 'add', '-A', '--', ...p);
 if (spawnSync('git', ['diff', '--cached', '--quiet'], { cwd: ROOT }).status === 0) {
-  console.log('コミットする変更はありません。');
+  const pendingDrafts = spawnSync('git', ['status', '--short', '--untracked-files=all', '--', ...drafts.map((name) => `decks/${name}`)], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  if (pendingDrafts) {
+    console.log('コミット対象に変更はありません。未公開デッキの変更は安全のためコミットしていません:');
+    console.log(pendingDrafts);
+  } else console.log('コミット対象に変更はありません。');
 } else {
   run('git', 'commit', '-m', message);
 }
